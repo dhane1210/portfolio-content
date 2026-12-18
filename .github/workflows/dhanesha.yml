@@ -1,0 +1,20 @@
+name: Rebuild Dhanesha portfolio
+on:
+  push:
+    branches: [main]
+    paths: ['dhanesha/**']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request Vercel build
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::Configure the VERCEL_DEPLOY_HOOK repository secret to enable deployments."
+            exit 0
+          fi
+          curl --silent --fail --output /dev/null --request POST "$HOOK"
